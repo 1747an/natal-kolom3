@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat Link Undangan (untuk panitia)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:16px;line-height:1.5}
+label{display:block;font-weight:600;margin-top:14px}
+input,textarea{width:100%;box-sizing:border-box;padding:8px;font:inherit}
+button,a.b{font:inherit;padding:8px 14px;margin:8px 8px 0 0;border:1px solid #888;border-radius:8px;background:#eee;color:#000;text-decoration:none;display:inline-block;cursor:pointer}
+li{margin:14px 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Buat Link Undangan</h1>
+<p>Daftar nama diproses di perangkat ini saja, tidak dikirim ke mana pun.</p>
+
+<label for="alamat">Alamat undangan (setelah diunggah)</label>
+<input id="alamat" type="url" placeholder="https://namaakun.github.io/natal-kolom3/">
+
+<label for="daftar">Daftar nama, satu nama per baris (boleh tempel dari Excel)</label>
+<textarea id="daftar" rows="10" placeholder="Kel. Contoh Pertama&#10;Bpk. Contoh Kedua"></textarea>
+
+<button id="buat">Buat Link</button>
+<button id="salin" hidden>Salin Semua</button>
+<button id="unduh" hidden>Unduh untuk Excel (CSV)</button>
+<p id="info" aria-live="polite"></p>
+<ol id="hasil"></ol>
+
+<script>
+const $ = s => document.querySelector(s);
+let data = [];
+
+// kolom pertama saja bila ditempel dari Excel; nama ganda dibuang
+const bacaNama = teks => [...new Set(teks.split(/\r?\n/).map(b => b.split('\t')[0].trim()).filter(Boolean))];
+const buatLink = (alamat, nama) => { const u = new URL(alamat); u.searchParams.set('to', nama); return u.href; };
+const pesan = (nama, link) => `Syalom ${nama},\n\nKami mengundang untuk hadir dalam Ibadah Perayaan Natal Jemaat Kolom 3 GMIM Sion Winangun.\nSabtu, 12 Desember 2026, pukul 18.00 WITA, di Keluarga Kawet Malonda.\n\nUndangan: ${link}\n\nTuhan Yesus memberkati.`;
+const selCsv = s => '"' + (/^[=+\-@]/.test(s) ? "'" : '') + s.replace(/"/g, '""') + '"';
+
+console.assert(bacaNama('A & B\t1\n\n A & B \nC').join('|') === 'A & B|C', 'bacaNama');
+console.assert(new URL(buatLink('https://x.test/n/', 'Kel. A & B #1')).searchParams.get('to') === 'Kel. A & B #1', 'buatLink');
+
+$('#alamat').value = localStorage.getItem('alamat') || '';
+
+$('#buat').onclick = () => {
+  const alamat = $('#alamat').value.trim(), nama = bacaNama($('#daftar').value);
+  $('#hasil').textContent = ''; data = [];
+  $('#salin').hidden = $('#unduh').hidden = true;
+  if (!/^https?:\/\//.test(alamat) || !URL.canParse(alamat)) return $('#info').textContent = 'Isi alamat undangan dulu, diawali https://';
+  if (!nama.length) return $('#info').textContent = 'Daftar nama masih kosong.';
+  localStorage.setItem('alamat', alamat);
+  data = nama.map(n => ({nama:n, link:buatLink(alamat, n)}));
+  for (const {nama, link} of data) {
+    const li = document.createElement('li');
+    const judul = document.createElement('strong'); judul.textContent = nama;
+    const a = document.createElement('a'); a.href = link; a.textContent = link; a.target = '_blank';
+    const wa = document.createElement('a'); wa.className = 'b'; wa.textContent = 'Kirim WhatsApp'; wa.target = '_blank';
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(pesan(nama, link));
+    const c = document.createElement('button'); c.textContent = 'Salin pesan';
+    c.onclick = () => salin(pesan(nama, link));
+    li.append(judul, document.createElement('br'), a, document.createElement('br'), wa, c);
+    $('#hasil').append(li);
+  }
+  $('#info').textContent = `${data.length} link dibuat.`;
+  $('#salin').hidden = $('#unduh').hidden = false;
+};
+
+const salin = teks => navigator.clipboard.writeText(teks)
+  .then(() => $('#info').textContent = 'Tersalin.', () => $('#info').textContent = 'Gagal menyalin, salin manual.');
+$('#salin').onclick = () => salin(data.map(d => `${d.nama}: ${d.link}`).join('\n'));
+$('#unduh').onclick = () => {
+  const csv = '﻿Nama,Link\r\n' + data.map(d => selCsv(d.nama) + ',' + selCsv(d.link)).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'link-undangan.csv'; a.click();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Natal Kolom 3 GMIM Sion Winangun</title>
+<meta property="og:title" content="Undangan Ibadah Natal Kolom 3 GMIM Sion Winangun">
+<meta property="og:description" content="Sabtu, 12 Desember 2026, pukul 18.00 WITA">
+<link rel="icon" href="aset/logo-gmim.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--emas:#f3cf7a;--emas2:#c8963e;--krem:#fff7e8;--gelap:#1a0f08;--merah:#a8231a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;font-weight:300;color:var(--krem);text-align:center;line-height:1.6;background:var(--gelap) url(aset/latar.jpg) center/cover fixed;overflow-x:hidden}
+body.tutup{overflow:hidden}
+#video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+/* lapisan gelap supaya teks terbaca di atas video */
+.redup{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 35%,#0000 0,#1a0f0899 55%,#0d0704e6 100%),linear-gradient(#0d070466,#0d0704cc)}
+#partikel{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:64px 20px;position:relative;overflow:hidden;perspective:900px}
+.judul{font-family:'Cinzel Decorative',serif;font-weight:700;line-height:1.2;color:var(--emas);
+  background:linear-gradient(180deg,#fff3c4 0%,#f3cf7a 40%,#b9822f 70%,#f6dc8f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 #7a5418) drop-shadow(0 2px 0 #6a4612) drop-shadow(0 3px 0 #5a3a0e) drop-shadow(0 8px 16px #000c)}
+h1.judul{font-size:clamp(2rem,9vw,3.4rem)}
+h2.judul{font-size:clamp(1.5rem,6.5vw,2.3rem)}
+.skrip{font-family:'Great Vibes',cursive;font-size:2.1rem;color:var(--emas);text-shadow:0 2px 12px #000}
+.kecil{letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;font-weight:600;color:var(--emas)}
+.garis{width:160px;height:14px;background:radial-gradient(circle,var(--emas) 0 3px,#0000 4px) center/14px 14px no-repeat,linear-gradient(90deg,#0000,var(--emas),#0000) center/100% 1px no-repeat}
+
+.kaca{position:relative;width:100%;max-width:420px;padding:28px 22px;border-radius:26px;background:linear-gradient(160deg,#2a170bcc,#140a05e6);border:1px solid #f3cf7a66;
+  box-shadow:0 30px 60px -20px #000,inset 0 1px 0 #ffffff26,0 0 0 6px #f3cf7a12;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .2s ease-out}
+.kaca .ikon{position:absolute;width:74px;top:-40px;left:50%;transform:translateX(-50%) translateZ(40px);filter:drop-shadow(0 10px 12px #000a)}
+.kaca.ber-ikon{margin-top:36px;padding-top:44px}
+
+.logo{width:112px;filter:drop-shadow(0 0 18px #f3cf7a88) drop-shadow(0 10px 16px #000c);animation:mengambang 6s ease-in-out infinite}
+.hias{position:absolute;pointer-events:none;filter:drop-shadow(0 14px 14px #000b);animation:mengambang 5s ease-in-out infinite;will-change:transform}
+@keyframes mengambang{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -14px;rotate:4deg}}
+
+button,.tombol{font:600 .95rem Poppins,sans-serif;color:#2a1608;background:linear-gradient(180deg,#ffe9a8,#e2ad4d 55%,#b9822f);border:0;border-radius:99px;padding:14px 26px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 6px 0 #7a5418,0 14px 24px #000a;transition:transform .15s,box-shadow .15s}
+button:active,.tombol:active{transform:translateY(4px);box-shadow:0 2px 0 #7a5418,0 8px 14px #000a}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.tombol img{width:26px}
+
+.muncul{opacity:0;transform:rotateX(28deg) translateY(50px) scale(.94);transform-origin:50% 100%;transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.muncul.tampak{opacity:1;transform:none}
+
+/* sampul */
+#sampul{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:radial-gradient(circle at 50% 45%,#3a210fcc,#0d0704f5);transition:opacity 1.2s ease,visibility 1.2s;perspective:800px}
+#sampul.buka{opacity:0;visibility:hidden}
+#sampul .kado{width:170px;filter:drop-shadow(0 0 30px #f3cf7a99) drop-shadow(0 20px 20px #000);animation:goyang 2.4s ease-in-out infinite;transition:transform 1s cubic-bezier(.5,-.4,.3,1.4)}
+#sampul.buka .kado{transform:translateZ(300px) rotateY(360deg) scale(1.6)}
+@keyframes goyang{0%,55%,100%{rotate:0}65%{rotate:-8deg}75%{rotate:8deg}85%{rotate:-4deg}}
+#nama{font-family:'Great Vibes',cursive;font-size:2.4rem;line-height:1.2;color:var(--emas);overflow-wrap:anywhere;max-width:100%;text-shadow:0 2px 14px #000}
+
+/* galeri karusel 3D */
+.galeri{width:100%;height:330px;perspective:900px;touch-action:pan-y;cursor:grab;user-select:none}
+.cincin{position:relative;width:170px;height:150px;margin:90px auto 0;transform-style:preserve-3d}
+.cincin figure{position:absolute;inset:0;padding:7px 7px 22px;background:#fffaf0;border-radius:4px;box-shadow:0 18px 30px #000c;transform:rotateY(calc(var(--i) * 30deg)) translateZ(330px)}
+.cincin img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.petunjuk{font-size:.85rem;opacity:.85}
+
+.info{display:grid;gap:12px;width:100%;max-width:420px}
+.info .kaca{display:flex;align-items:center;gap:16px;text-align:left;padding:16px 18px}
+.info img{width:56px;flex:none;filter:drop-shadow(0 8px 8px #000a)}
+.info strong{display:block;color:var(--emas);font-weight:600}
+.hitung{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:420px}
+.hitung div{background:linear-gradient(180deg,#fff7e8,#e9d6b0);color:#3a210f;border-radius:14px;padding:10px 0 8px;font-size:.7rem;font-weight:600;box-shadow:0 5px 0 #8a6a3a,0 12px 20px #000a}
+.hitung strong{display:block;font-family:'Cinzel Decorative',serif;font-size:1.7rem;line-height:1.2}
+.aksi{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.pelsus{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pelsus p{font-size:.8rem}
+.pelsus strong{display:block;font-size:.95rem;font-weight:600;color:var(--emas)}
+
+#musik{position:fixed;right:14px;bottom:14px;z-index:6;width:50px;height:50px;padding:0;justify-content:center;font-size:1.2rem}
+#lihat{margin:auto;border:0;background:none;max-width:94vw;overflow:visible}
+#lihat::backdrop{background:#0d0704ee}
+#lihat img{max-width:94vw;max-height:78svh;border:10px solid #fffaf0;border-bottom-width:42px;border-radius:4px;display:block;box-shadow:0 30px 60px #000}
+#lihat button{margin-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#partikel{display:none}}
+</style>
+</head>
+<body class="tutup">
+<video id="video" src="aset/latar.mp4" poster="aset/latar.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<div class="redup"></div>
+<canvas id="partikel" aria-hidden="true"></canvas>
+
+<div id="sampul">
+  <img class="logo" src="aset/logo-gmim.png" alt="Logo GMIM" style="width:76px">
+  <p class="kecil">Kepada Yth.</p>
+  <p id="nama">Bapak/Ibu/Saudara(i)</p>
+  <img class="kado" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrapped%20gift/3D/wrapped_gift_3d.png" alt="">
+  <p>Ada undangan Natal istimewa untukmu</p>
+  <button id="buka">✨ Buka Undangan</button>
+</div>
+
+<main>
+  <section id="awal">
+    <img class="hias" data-geser=".35" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Glowing%20star/3D/glowing_star_3d.png" alt="" style="width:70px;top:7%;left:6%">
+    <img class="hias" data-geser=".6" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bell/3D/bell_3d.png" alt="" style="width:62px;top:12%;right:7%;animation-delay:-2s">
+    <img class="hias" data-geser=".5" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Christmas%20tree/3D/christmas_tree_3d.png" alt="" style="width:96px;bottom:9%;left:4%;animation-delay:-1s">
+    <img class="hias" data-geser=".8" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrapped%20gift/3D/wrapped_gift_3d.png" alt="" style="width:72px;bottom:11%;right:6%;animation-delay:-3s">
+    <img class="hias" data-geser=".25" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Snowflake/3D/snowflake_3d.png" alt="" style="width:40px;top:36%;right:4%;animation-delay:-4s">
+    <img class="logo muncul" src="aset/logo-gmim.png" alt="Logo GMIM">
+    <p class="kecil muncul">Undangan</p>
+    <h1 class="judul muncul">Ibadah<br>Perayaan<br>Natal</h1>
+    <div class="garis muncul"></div>
+    <p class="muncul"><strong style="font-weight:600">Jemaat Kolom 3</strong><br>GMIM Sion Winangun</p>
+    <p class="petunjuk muncul" aria-hidden="true">Geser ke atas ⌃</p>
+  </section>
+
+  <section>
+    <div class="kaca ber-ikon muncul" data-miring>
+      <img class="ikon" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Glowing%20star/3D/glowing_star_3d.png" alt="">
+      <p class="kecil">Tema Natal</p>
+      <p class="skrip" style="margin:6px 0 2px">Penasihat Ajaib,</p>
+      <h2 class="judul">Allah yang Perkasa, Bapa yang Kekal, Raja Damai</h2>
+      <div class="garis" style="margin:16px auto"></div>
+      <p>Yesaya 8:23 – 9:6</p>
+    </div>
+    <div class="kaca muncul" data-miring>
+      <p class="kecil">Pelayan Ibadah</p>
+      <div class="pelsus" style="grid-template-columns:1fr">
+        <p>Khadim<strong>Pdt. S. E. Regar - Lumingkewas, S.Th</strong></p>
+        <p>Sambutan BPMJ<strong>Dkn. Eirene Kanoena - Mantiri, S.E, M.Si</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kecil muncul">Kenangan</p>
+    <h2 class="judul muncul">Kebersamaan<br>Kolom 3</h2>
+    <div class="galeri muncul" id="galeri" aria-label="Galeri foto, geser untuk memutar, ketuk untuk memperbesar">
+      <div class="cincin" id="cincin">
+        <figure style="--i:0"><img src="foto/1.jpg" alt=""></figure>
+        <figure style="--i:1"><img src="foto/2.jpg" alt=""></figure>
+        <figure style="--i:2"><img src="foto/3.jpg" alt=""></figure>
+        <figure style="--i:3"><img src="foto/4.jpg" alt=""></figure>
+        <figure style="--i:4"><img src="foto/5.jpg" alt=""></figure>
+        <figure style="--i:5"><img src="foto/6.jpg" alt=""></figure>
+        <figure style="--i:6"><img src="foto/7.jpg" alt=""></figure>
+        <figure style="--i:7"><img src="foto/8.jpg" alt=""></figure>
+        <figure style="--i:8"><img src="foto/9.jpg" alt=""></figure>
+        <figure style="--i:9"><img src="foto/10.jpg" alt=""></figure>
+        <figure style="--i:10"><img src="foto/11.jpg" alt=""></figure>
+        <figure style="--i:11"><img src="foto/12.jpg" alt=""></figure>
+      </div>
+    </div>
+    <p class="petunjuk">Geser untuk memutar · ketuk foto untuk memperbesar</p>
+  </section>
+
+  <section>
+    <img class="hias" data-geser=".4" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Candle/3D/candle_3d.png" alt="" style="width:54px;top:6%;left:8%">
+    <img class="hias" data-geser=".6" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sparkles/3D/sparkles_3d.png" alt="" style="width:48px;top:8%;right:9%;animation-delay:-2s">
+    <p class="kecil muncul">Waktu &amp; Tempat</p>
+    <h2 class="judul muncul">Sampai Jumpa</h2>
+    <div class="info">
+      <div class="kaca muncul" data-miring><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Spiral%20calendar/3D/spiral_calendar_3d.png" alt=""><p><strong>Sabtu</strong>12 Desember 2026</p></div>
+      <div class="kaca muncul" data-miring><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Mantelpiece%20clock/3D/mantelpiece_clock_3d.png" alt=""><p><strong>Pukul 18.00 WITA</strong>Sampai selesai</p></div>
+      <div class="kaca muncul" data-miring><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/House%20with%20garden/3D/house_with_garden_3d.png" alt=""><p><strong>Rumah Keluarga</strong>Kawet Malonda</p></div>
+    </div>
+    <div class="hitung muncul" id="hitung">
+      <div><strong>-</strong>HARI</div><div><strong>-</strong>JAM</div><div><strong>-</strong>MENIT</div><div><strong>-</strong>DETIK</div>
+    </div>
+    <div class="aksi muncul">
+      <a class="tombol" href="https://maps.app.goo.gl/GNUzpLAed4y8CEPz8" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Round%20pushpin/3D/round_pushpin_3d.png" alt="">Buka Maps</a>
+      <!-- 10.00Z = 18.00 WITA; lama ibadah diasumsikan 2 jam -->
+      <a class="tombol" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ibadah%20Natal%20Kolom%203%20GMIM%20Sion%20Winangun&dates=20261212T100000Z/20261212T120000Z&location=Keluarga%20Kawet%20Malonda&details=https%3A%2F%2Fmaps.app.goo.gl%2FGNUzpLAed4y8CEPz8"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Spiral%20calendar/3D/spiral_calendar_3d.png" alt="">Simpan Tanggal</a>
+    </div>
+  </section>
+
+  <section>
+    <img class="hias" data-geser=".5" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Dove/3D/dove_3d.png" alt="" style="width:70px;top:7%;right:8%">
+    <div class="kaca ber-ikon muncul" data-miring>
+      <img class="ikon" src="aset/logo-gmim.png" alt="">
+      <p>Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) berkenan hadir dan beribadah bersama.</p>
+      <p class="skrip" style="margin:14px 0">Tuhan Yesus memberkati</p>
+      <p class="kecil">Pelayan Khusus Kolom 3</p>
+      <div class="pelsus">
+        <p>Penatua<strong>Leon H. Piri, S.E.</strong></p>
+        <p>Diaken<strong>Julita M. Kaunang - Rewah, S.P.</strong></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button id="musik" hidden aria-label="Matikan atau nyalakan musik">🔊</button>
+<dialog id="lihat"><img alt="Foto kebersamaan Jemaat Kolom 3"><br><button>Tutup</button></dialog>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// textContent: nama dari link tidak pernah dijalankan sebagai HTML
+const tamu = (new URLSearchParams(location.search).get('to') || '').trim();
+if (tamu) $('#nama').textContent = tamu;
+
+// "Malam Kudus" (Gruber, 1818, domain publik) dimainkan dengan bunyi lonceng lembut
+const F = {C:261.63,D:293.66,E:329.63,F:349.23,G:392,A:440,B:493.88,c:523.25,d:587.33,e:659.25,f:698.46};
+const lagu = 'G1.5 A.5 G1 E3 G1.5 A.5 G1 E3 d2 d1 B3 c2 c1 G3 A2 A1 c1.5 B.5 A1 G1.5 A.5 G1 E3 A2 A1 c1.5 B.5 A1 G1.5 A.5 G1 E3 d2 d1 f1.5 d.5 B1 c3 e3 c1.5 G.5 E1 G1.5 F.5 D1 C5'
+  .split(' ').map(n => [F[n[0]], parseFloat(n.slice(1))]);
+let audio, gema;
+function nada(hz, t, lama, vol) {
+  for (const [kali, v] of [[1, vol], [2, vol * .25], [3, vol * .08]]) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = 'sine'; o.frequency.value = hz * kali;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(v, t + .02);
+    g.gain.exponentialRampToValueAtTime(.0005, t + lama * 2.2);
+    o.connect(g); g.connect(audio.destination); g.connect(gema);
+    o.start(t); o.stop(t + lama * 2.2);
+  }
+}
+function main() {
+  let t = audio.currentTime + .1;
+  for (const [hz, ketuk] of lagu) { const lama = ketuk * .6; nada(hz, t, lama, .09); t += lama; }
+  setTimeout(main, (t - audio.currentTime + 1.5) * 1000);
+}
+
+$('#buka').onclick = () => {
+  $('#sampul').classList.add('buka');
+  document.body.classList.remove('tutup');
+  $('#video').play().catch(() => {});
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  audio = new AC();
+  gema = audio.createDelay(); gema.delayTime.value = .32;
+  const umpan = audio.createGain(); umpan.gain.value = .3;
+  gema.connect(umpan).connect(gema); umpan.connect(audio.destination);
+  main();
+  $('#musik').hidden = false;
+};
+$('#musik').onclick = () => {
+  const nyala = audio.state === 'running';
+  nyala ? audio.suspend() : audio.resume();
+  $('#musik').textContent = nyala ? '🔇' : '🔊';
+};
+document.addEventListener('visibilitychange', () => {
+  if (!audio) return;
+  if (document.hidden) audio.suspend();
+  else if ($('#musik').textContent === '🔊') audio.resume();
+});
+
+// muncul bertahap dengan efek 3D saat digulir
+const amati = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('tampak')), {threshold: .12});
+$$('.muncul').forEach((el, i) => { el.style.transitionDelay = (i % 4) * .12 + 's'; amati.observe(el); });
+
+// hiasan 3D bergerak beda kecepatan saat digulir (paralaks)
+const hias = [...$$('[data-geser]')];
+addEventListener('scroll', () => hias.forEach(h => {
+  const r = h.parentElement.getBoundingClientRect();
+  h.style.transform = `translate3d(0,${r.top * -h.dataset.geser * .4}px,0)`;
+}), {passive: true});
+
+// kartu miring mengikuti jari/kursor
+$$('[data-miring]').forEach(k => {
+  k.addEventListener('pointermove', e => {
+    const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    k.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+  });
+  k.addEventListener('pointerleave', () => k.style.transform = '');
+});
+
+// karusel foto 3D
+const cincin = $('#cincin');
+const kartu = [...cincin.children];
+kartu.forEach(f => f.dataset.src = f.querySelector('img').src);
+let sudut = 0, laju = tenang ? 0 : .12, tarik = null, gerak = 0;
+const galeri = $('#galeri');
+galeri.addEventListener('pointerdown', e => { tarik = e.clientX; gerak = 0; galeri.setPointerCapture(e.pointerId); });
+galeri.addEventListener('pointermove', e => {
+  if (tarik === null) return;
+  const dx = e.clientX - tarik; tarik = e.clientX; gerak += Math.abs(dx); sudut += dx * .35;
+});
+galeri.addEventListener('pointerup', e => {
+  tarik = null;
+  if (gerak > 6) return;
+  // ketukan: cari foto terdepan di bawah jari
+  galeri.releasePointerCapture(e.pointerId);
+  const f = document.elementFromPoint(e.clientX, e.clientY)?.closest('figure');
+  if (f) { $('#lihat img').src = f.dataset.src; $('#lihat').showModal(); }
+});
+galeri.addEventListener('pointercancel', () => tarik = null);
+(function putar() {
+  if (tarik === null) sudut -= laju;
+  cincin.style.transform = `translateZ(-330px) rotateX(-8deg) rotateY(${sudut}deg)`;
+  kartu.forEach((f, i) => {
+    const d = Math.cos((sudut + i * 30) * Math.PI / 180); // 1 = paling depan
+    f.style.filter = `brightness(${.35 + .65 * Math.max(0, d)})`;
+    f.style.zIndex = Math.round(d * 100) + 100;
+  });
+  requestAnimationFrame(putar);
+})();
+const dlg = $('#lihat');
+dlg.onclick = e => { if (e.target !== dlg.querySelector('img')) dlg.close(); };
+
+// partikel cahaya emas dan salju di depan video
+const kv = $('#partikel'), cx = kv.getContext('2d');
+let W, H; const bintik = [];
+function ukur() { const s = Math.min(devicePixelRatio, 2); W = kv.width = innerWidth * s; H = kv.height = innerHeight * s; }
+addEventListener('resize', ukur); ukur();
+for (let i = 0; i < 70; i++) bintik.push({x: Math.random(), y: Math.random(), r: Math.random() * 2.2 + .6, v: Math.random() * .0006 + .0002, emas: i % 3 === 0, f: Math.random() * 6});
+(function gambar(t) {
+  cx.clearRect(0, 0, W, H);
+  for (const b of bintik) {
+    b.y += b.v; if (b.y > 1.02) { b.y = -.02; b.x = Math.random(); }
+    const x = (b.x + Math.sin(t / 2000 + b.f) * .01) * W, y = b.y * H, r = b.r * (W / innerWidth);
+    const kilau = b.emas ? .5 + Math.sin(t / 400 + b.f) * .4 : .8;
+    const g = cx.createRadialGradient(x, y, 0, x, y, r * (b.emas ? 4 : 2));
+    g.addColorStop(0, b.emas ? `rgba(255,214,130,${kilau})` : `rgba(255,255,255,${kilau})`);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r * (b.emas ? 4 : 2), 0, 7); cx.fill();
+  }
+  if (!tenang) requestAnimationFrame(gambar);
+})(0);
+
+const mulai = Date.parse('2026-12-12T18:00:00+08:00');
+function hitung() {
+  const s = Math.floor((mulai - Date.now()) / 1000);
+  if (s <= 0) { $('#hitung').hidden = true; return; }
+  const v = [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60];
+  $$('#hitung strong').forEach((el, i) => el.textContent = String(Math.floor(v[i])).padStart(2, '0'));
+}
+hitung(); setInterval(hitung, 1000);
+</script>
+</body>
+</html>
