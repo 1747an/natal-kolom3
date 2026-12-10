@@ -73,6 +73,28 @@ h2{font-size:1em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;c
 
 .akhir{text-align:center;margin-top:46px}
 .atas{display:inline-block;margin-top:16px;color:var(--emas);font-size:.85rem}
+
+/* versi cetak / PDF: buku kecil A5, kertas putih */
+@page{size:A5;margin:14mm 13mm 14mm}
+@media print{
+  :root{--emas:#8a5a12;--krem:#1d1410}
+  html,body{background:#fff!important;font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::before,.bilah,#daftar,.atas{display:none!important}
+  .isi{max-width:none;padding:0}
+  header{padding:0 0 10mm;min-height:170mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
+  header .logo{width:30mm;filter:none}
+  h1{background:none;-webkit-text-fill-color:#7d0f1a;color:#7d0f1a;filter:none;font-size:20pt}
+  section{margin-top:5mm}
+  h2{color:#7d0f1a;border-bottom-color:#c9a45c;break-after:avoid}
+  .sikap{color:#fff;background:#7d0f1a}
+  .siapa.j{color:#1d1410}
+  .giliran>.siapa{margin-top:3mm}
+  .petunjuk{color:#5a4a3a;border-left-color:#c9a45c}
+  .lagu{background:#fbf5e8;border-color:#c9a45c;box-shadow:none;border-radius:3mm;padding:3mm 4mm;margin-top:3mm;break-inside:avoid}
+  .reff{color:#5a3a10}
+  .pujian span{color:#7d0f1a}
+  .akhir{margin-top:12mm;break-inside:avoid}
+}
 </style>
 </head>
 <body>
