@@ -73,13 +73,14 @@ h2{font-size:1em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;c
 
 .akhir{text-align:center;margin-top:46px}
 .atas{display:inline-block;margin-top:16px;color:var(--emas);font-size:.85rem}
+.unduh{display:inline-block;margin-top:18px;padding:10px 20px;border-radius:99px;background:linear-gradient(180deg,#f6dc8f,#c9973f);color:#2a1608;font:700 .85rem Poppins,sans-serif;text-decoration:none;box-shadow:0 8px 18px -8px #000}
 
 /* versi cetak / PDF: buku kecil A5, kertas putih */
 @page{size:A5;margin:14mm 13mm 14mm}
 @media print{
   :root{--emas:#8a5a12;--krem:#1d1410}
   html,body{background:#fff!important;font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body::before,.bilah,#daftar,.atas{display:none!important}
+  body::before,.bilah,#daftar,.atas,.unduh{display:none!important}
   .isi{max-width:none;padding:0}
   header{padding:0 0 10mm;min-height:170mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
   header .logo{width:30mm;filter:none}
@@ -120,6 +121,7 @@ h2{font-size:1em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;c
     <div class="garis"></div>
     <p class="keterangan">Sabtu, 12 Desember 2026 · 18.00 WITA<br>Rumah Keluarga Kawet Malonda</p>
     <p class="keterangan" style="margin-top:12px">Bagian <strong>Jemaat</strong> ditulis tebal</p>
+    <a class="unduh" href="Tata-Ibadah-Natal-Kolom3-2026.pdf" download>⬇ Unduh PDF (A5)</a>
   </header>
 
   <section id="persiapan" data-judul="Persiapan">
@@ -301,6 +303,7 @@ h2{font-size:1em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;c
     <p class="skrip">Saat Teduh</p>
     <div class="garis"></div>
     <p class="keterangan">Selamat menyambut Natal Yesus Kristus</p>
+    <a class="unduh" href="Tata-Ibadah-Natal-Kolom3-2026.pdf" download>⬇ Unduh PDF (A5)</a><br>
     <a class="atas" href="#">↑ Kembali ke atas</a>
   </div>
 </main>
